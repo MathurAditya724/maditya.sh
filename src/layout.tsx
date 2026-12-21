@@ -69,13 +69,16 @@ export function Layout({
         {head}
       </head>
       <body class="bg-page text-primary font-sans leading-relaxed p-8 sm:p-6 max-w-3xl mx-auto">
-        <header class="flex flex-wrap justify-between items-center mb-10 gap-4">
+        <header class="flex flex-wrap justify-between items-center mb-10 gap-3">
           <a href="/" class="shrink-0">
             <Name class="text-lg font-semibold text-primary transition-colors hover:text-secondary">
               Aditya Mathur
             </Name>
           </a>
-          <nav class="flex gap-6 sm:gap-5" aria-label="Main navigation">
+          <nav
+            class="flex items-center gap-2 sm:gap-5"
+            aria-label="Main navigation"
+          >
             <NavLink href="/articles" path={path}>
               Articles
             </NavLink>
@@ -86,25 +89,43 @@ export function Layout({
               id="theme-toggle"
               class="theme-toggle"
               type="button"
-              aria-label="Switch color theme"
+              role="switch"
+              aria-label="Dark mode"
+              aria-checked="false"
               hidden
             >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="8" />
-                <path
-                  d="M12 4a8 8 0 0 1 0 16Z"
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </svg>
+              <span class="theme-toggle-track" aria-hidden="true">
+                <span class="theme-toggle-thumb" />
+                <svg
+                  class="theme-toggle-sun"
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="3.5" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" />
+                </svg>
+                <svg
+                  class="theme-toggle-moon"
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.5 6.5 0 0 0 10 10Z" />
+                </svg>
+              </span>
             </button>
           </nav>
         </header>

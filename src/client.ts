@@ -8,10 +8,7 @@ const isDark = () =>
 
 function updateThemeControl() {
   const dark = isDark();
-  themeToggle?.setAttribute(
-    "aria-label",
-    `Switch to ${dark ? "light" : "dark"} mode`,
-  );
+  themeToggle?.setAttribute("aria-checked", String(dark));
   themeToggle?.setAttribute(
     "title",
     `Switch to ${dark ? "light" : "dark"} mode`,
@@ -24,7 +21,16 @@ function updateThemeControl() {
 updateThemeControl();
 if (themeToggle) {
   themeToggle.hidden = false;
-  themeToggle.addEventListener("click", () => {
+  themeToggle.addEventListener("pointerdown", () => {
+    themeToggle.dataset.motion = "animate";
+  });
+  themeToggle.addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") {
+      themeToggle.dataset.motion = "instant";
+    }
+  });
+  themeToggle.addEventListener("click", (event) => {
+    themeToggle.dataset.motion = event.detail === 0 ? "instant" : "animate";
     const theme = isDark() ? "light" : "dark";
     root.dataset.theme = theme;
     try {
