@@ -61,7 +61,13 @@ async function readAssets(
 async function readArticles(directory: string) {
   const articles: Article[] = [];
   const assets: StaticFile[] = [];
-  for (const entry of await readdir(directory, { withFileTypes: true })) {
+  const entries = await readdir(directory, { withFileTypes: true }).catch(
+    (error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    },
+  );
+  for (const entry of entries) {
     if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
     const slug = entry.name;
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
@@ -162,6 +168,7 @@ export async function generateArticles(
   dev = false,
 ): Promise<StaticFile[]> {
   const { articles, assets } = await readArticles(directory);
+  const listState = articles.length === 0 ? "empty" : "populated";
   const head = (
     <>
       <link rel="stylesheet" href={stylesheet} />
@@ -187,28 +194,30 @@ export async function generateArticles(
               RSS
             </a>
           </div>
-          {articles.length === 0 ? (
-            <p class="text-gray-400">Nothing here yet.</p>
-          ) : (
-            <div class="flex flex-col gap-8">
-              {articles.map((article) => (
-                <article class="border-b border-gray-800 pb-6">
-                  <h2 class="text-lg font-medium mb-2">
-                    <a
-                      href={`/articles/${article.slug}`}
-                      class="hover:underline"
-                    >
-                      {article.title}
-                    </a>
-                  </h2>
-                  <ArticleDate date={article.date} />
-                  <p class="text-gray-400 text-sm leading-relaxed mt-2">
-                    {article.description}
-                  </p>
-                </article>
-              ))}
-            </div>
-          )}
+          <section aria-label="Published articles" data-state={listState}>
+            {listState === "empty" ? (
+              <p class="text-gray-400">No articles yet.</p>
+            ) : (
+              <div class="flex flex-col gap-8">
+                {articles.map((article) => (
+                  <article class="border-b border-gray-800 pb-6">
+                    <h2 class="text-lg font-medium mb-2">
+                      <a
+                        href={`/articles/${article.slug}`}
+                        class="hover:underline"
+                      >
+                        {article.title}
+                      </a>
+                    </h2>
+                    <ArticleDate date={article.date} />
+                    <p class="text-gray-400 text-sm leading-relaxed mt-2">
+                      {article.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
         </Layout>
       ).toString()}`,
     },

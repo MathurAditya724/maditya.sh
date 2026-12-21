@@ -74,7 +74,7 @@ test("draft content and assets never enter any generated output", async (t) => {
   await writeFile(join(directory, "private-draft/secret.png"), "secret image");
   const files = await generateArticles(directory, "/style.css");
   assert.equal(files.length, 3);
-  assert.match(text(files, "/articles/index.html"), /Nothing here yet/);
+  assert.match(text(files, "/articles/index.html"), /No articles yet\./);
   for (const file of files) {
     assert.doesNotMatch(
       file.path + file.content,
@@ -217,4 +217,41 @@ test("rejects missing frontmatter and invalid slugs", async (t) => {
     generateArticles(directory, "/style.css"),
     /Invalid article slug: Bad_Slug/,
   );
+});
+
+test("a missing content directory generates an empty articles page", async (t) => {
+  const directory = join(await fixture(t), "not-created");
+  const files = await generateArticles(directory, "/style.css");
+  const listing = text(files, "/articles/index.html");
+  assert.match(listing, /data-state="empty"/);
+  assert.match(listing, /No articles yet\./);
+  assert.doesNotMatch(listing, /<article[ >]/);
+  assert.doesNotMatch(text(files, "/rss.xml"), /<item>/);
+  assert.equal(files.length, 3);
+});
+
+test("article list follows empty, published, draft-only, and deleted states", async (t) => {
+  const directory = await fixture(t);
+  const empty = await generateArticles(directory, "/style.css");
+  assert.match(text(empty, "/articles/index.html"), /data-state="empty"/);
+  assert.match(text(empty, "/articles/index.html"), /No articles yet\./);
+
+  await article(directory, "first-article");
+  const published = await generateArticles(directory, "/style.css");
+  const listing = text(published, "/articles/index.html");
+  assert.match(listing, /data-state="populated"/);
+  assert.match(listing, /href="\/articles\/first-article"/);
+  assert.doesNotMatch(listing, /No articles yet\./);
+  assert.match(text(published, "/rss.xml"), /<item>/);
+
+  await article(directory, "first-article", "draft: true");
+  const draftOnly = await generateArticles(directory, "/style.css");
+  assert.match(text(draftOnly, "/articles/index.html"), /data-state="empty"/);
+  assert.match(text(draftOnly, "/articles/index.html"), /No articles yet\./);
+  assert.ok(draftOnly.every((file) => !file.path.includes("first-article")));
+  assert.doesNotMatch(text(draftOnly, "/rss.xml"), /first-article/);
+  assert.doesNotMatch(text(draftOnly, "/sitemap.xml"), /first-article/);
+
+  await rm(join(directory, "first-article"), { recursive: true });
+  assert.deepEqual(await generateArticles(directory, "/style.css"), empty);
 });
