@@ -1,0 +1,14 @@
+# Cloudflare caches static assets by deployment version. Browsers revalidate
+# content so edits and removals are visible after a deployment.
+/articles
+  Cache-Control: public, max-age=0, must-revalidate
+/articles/*
+  Cache-Control: public, max-age=0, must-revalidate
+/rss.xml
+  Cache-Control: public, max-age=0, must-revalidate
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Vite fingerprints these filenames, so they can be cached indefinitely.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
