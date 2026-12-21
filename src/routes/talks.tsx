@@ -6,7 +6,7 @@ const router = new Hono();
 router.get("/", (c) =>
   c.render(
     <>
-      <h2 class="text-2xl font-semibold mb-8">Talks</h2>
+      <h1 class="text-2xl font-semibold mb-8">Talks</h1>
       <div class="flex flex-col gap-8">
         {TALKS.map((talk) => (
           <article class="border-b border-gray-800 pb-6">
