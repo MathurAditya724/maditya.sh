@@ -18,9 +18,15 @@ export function articlesPlugin(): Plugin {
         await readFile(join(output.dir, ".vite/manifest.json"), "utf8"),
       );
       const stylesheet = manifest["src/style.css"]?.file;
-      if (!stylesheet)
-        throw new Error("Missing src/style.css in the client build manifest.");
-      const files = await generateArticles(contentDirectory, `/${stylesheet}`);
+      const script = manifest["src/client.ts"]?.file;
+      if (!stylesheet || !script)
+        throw new Error(
+          "Missing site stylesheet or client script in the build manifest.",
+        );
+      const files = await generateArticles(contentDirectory, {
+        stylesheet: `/${stylesheet}`,
+        script: `/${script}`,
+      });
       await rm(join(output.dir, "articles"), { recursive: true, force: true });
       for (const file of files) {
         const path = join(output.dir, file.path);
@@ -53,7 +59,7 @@ export function articlesPlugin(): Plugin {
         try {
           const files = await generateArticles(
             contentDirectory,
-            "/src/style.css",
+            { stylesheet: "/src/style.css", script: "/src/client.ts" },
             true,
           );
           const path = decodeURIComponent(url.pathname).replace(/\/$/, "");

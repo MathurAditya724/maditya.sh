@@ -9,10 +9,10 @@ router.get("/", (c) =>
       <h1 class="text-2xl font-semibold mb-8">Talks</h1>
       <div class="flex flex-col gap-8">
         {TALKS.map((talk) => (
-          <article class="border-b border-gray-800 pb-6">
-            <h3 class="text-lg font-medium mb-2 text-white">{talk.title}</h3>
-            <time class="text-sm text-gray-500 mb-2 block">{talk.date}</time>
-            <p class="text-gray-400 text-sm leading-relaxed mb-3">
+          <article class="border-b border-line pb-6">
+            <h3 class="text-lg font-medium mb-2 text-primary">{talk.title}</h3>
+            <time class="text-sm text-muted mb-2 block">{talk.date}</time>
+            <p class="text-secondary text-sm leading-relaxed mb-3">
               {talk.description}
             </p>
             <div class="flex gap-4 text-sm flex-wrap">
@@ -21,7 +21,7 @@ router.get("/", (c) =>
                   href={talk.slides}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-gray-400 underline transition-colors hover:text-white"
+                  class="text-secondary underline transition-colors hover:text-primary"
                 >
                   View Slides →
                 </a>
@@ -31,7 +31,7 @@ router.get("/", (c) =>
                   href={talk.x}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-gray-400 underline transition-colors hover:text-white"
+                  class="text-secondary underline transition-colors hover:text-primary"
                 >
                   X Post →
                 </a>
@@ -41,7 +41,7 @@ router.get("/", (c) =>
                   href={talk.video}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-gray-400 underline transition-colors hover:text-white"
+                  class="text-secondary underline transition-colors hover:text-primary"
                 >
                   Watch Video →
                 </a>

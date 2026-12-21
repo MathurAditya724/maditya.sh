@@ -15,6 +15,7 @@ import { visit } from "unist-util-visit";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
 import { Layout, SITE_URL } from "../src/layout";
+import { rehypeArticle } from "./rehype-article";
 
 const metadataSchema = z.strictObject({
   title: z.string().trim().min(1),
@@ -119,6 +120,7 @@ async function readArticles(directory: string) {
         .use(rehypeSanitize, { ...defaultSchema, clobberPrefix: "" })
         .use(rehypeSlug, { prefix: "heading-" })
         .use(rehypeHighlight, { detect: false, ignoreMissing: true })
+        .use(rehypeArticle)
         .use(rehypeStringify);
       const html = processor.stringify(await processor.run(tree));
       articles.push({ ...metadata, slug, html });
@@ -142,7 +144,7 @@ function ArticleDate({ date }: { date: string }) {
     timeZone: "UTC",
   }).format(new Date(`${date}T00:00:00Z`));
   return (
-    <time datetime={date} class="text-sm text-gray-500">
+    <time datetime={date} class="text-sm text-muted">
       {label}
     </time>
   );
@@ -164,14 +166,15 @@ function xml(value: string) {
 
 export async function generateArticles(
   directory: string,
-  stylesheet: string,
+  pageAssets: { stylesheet: string; script: string },
   dev = false,
 ): Promise<StaticFile[]> {
   const { articles, assets } = await readArticles(directory);
   const listState = articles.length === 0 ? "empty" : "populated";
   const head = (
     <>
-      <link rel="stylesheet" href={stylesheet} />
+      <link rel="stylesheet" href={pageAssets.stylesheet} />
+      <script type="module" src={pageAssets.script} />
       {dev && <script type="module" src="/@vite/client" />}
     </>
   );
@@ -189,18 +192,18 @@ export async function generateArticles(
             <h1 class="text-2xl font-semibold">Articles</h1>
             <a
               href="/rss.xml"
-              class="text-sm text-gray-500 underline hover:text-white"
+              class="text-sm text-muted underline hover:text-primary"
             >
               RSS
             </a>
           </div>
           <section aria-label="Published articles" data-state={listState}>
             {listState === "empty" ? (
-              <p class="text-gray-400">No articles yet.</p>
+              <p class="text-secondary">No articles yet.</p>
             ) : (
               <div class="flex flex-col gap-8">
                 {articles.map((article) => (
-                  <article class="border-b border-gray-800 pb-6">
+                  <article class="border-b border-line pb-6">
                     <h2 class="text-lg font-medium mb-2">
                       <a
                         href={`/articles/${article.slug}`}
@@ -210,7 +213,7 @@ export async function generateArticles(
                       </a>
                     </h2>
                     <ArticleDate date={article.date} />
-                    <p class="text-gray-400 text-sm leading-relaxed mt-2">
+                    <p class="text-secondary text-sm leading-relaxed mt-2">
                       {article.description}
                     </p>
                   </article>
@@ -231,6 +234,7 @@ export async function generateArticles(
           title={`${article.title} — Aditya Mathur`}
           description={article.description}
           publishedTime={`${article.date}T00:00:00Z`}
+          imageDialog
           head={head}
         >
           <article>
@@ -240,7 +244,7 @@ export async function generateArticles(
               </h1>
               <ArticleDate date={article.date} />
               {article.tags.length > 0 && (
-                <p class="text-sm text-gray-500 mt-2">
+                <p class="text-sm text-muted mt-2">
                   {article.tags.join(" · ")}
                 </p>
               )}
@@ -249,7 +253,7 @@ export async function generateArticles(
           </article>
           <a
             href="/articles"
-            class="inline-block mt-10 text-sm text-gray-400 underline hover:text-white"
+            class="inline-block mt-10 text-sm text-secondary underline hover:text-primary"
           >
             ← All articles
           </a>
