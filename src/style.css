@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+*,
+*::before,
+*::after {
+  border-radius: 0;
+}
+
 :root {
   color-scheme: light dark;
   --page: light-dark(#ffffff, #000000);
@@ -45,7 +51,7 @@ html {
   width: 4rem;
   height: 2.75rem;
   margin-block: -0.75rem;
-  border-radius: 999px;
+  border-radius: 0;
   cursor: pointer;
 }
 .theme-toggle[hidden] {
@@ -62,7 +68,7 @@ html {
   height: 2rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: inherit;
+  border-radius: 0;
 }
 .theme-toggle-thumb {
   position: absolute;
@@ -72,7 +78,7 @@ html {
   height: 1.625rem;
   background: light-dark(#ffffff, #2a2a2a);
   border: 1px solid light-dark(#dedede, #424242);
-  border-radius: 50%;
+  border-radius: 0;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
   transform: translateX(var(--thumb-offset));
   transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -169,14 +175,14 @@ html {
   }
   :not(pre) > code {
     background: var(--surface);
-    border-radius: 0.25rem;
+    border-radius: 0;
     padding: 0.15em 0.35em;
   }
   pre {
     color: var(--text-secondary);
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 0.5rem;
+    border-radius: 0;
     overflow-x: auto;
     padding: 1.25rem;
     overflow-wrap: normal;
@@ -221,7 +227,7 @@ html {
   img {
     max-width: 100%;
     height: auto;
-    border-radius: 0.5rem;
+    border-radius: 0;
   }
   .article-image {
     position: relative;
@@ -237,7 +243,7 @@ html {
     bottom: 0.75rem;
     padding: 0.2rem 0.55rem;
     border: 1px solid var(--line);
-    border-radius: 0.25rem;
+    border-radius: 0;
     color: var(--text-primary);
     background: var(--page);
     font-size: 0.75rem;
@@ -297,7 +303,7 @@ html {
   color: var(--text-primary);
   background: var(--page);
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: 0;
   overflow-y: auto;
 }
 .image-dialog::backdrop {
@@ -321,7 +327,7 @@ html {
   min-height: 2.75rem;
   padding-inline: 0.75rem;
   border: 1px solid var(--line);
-  border-radius: 0.375rem;
+  border-radius: 0;
   font-size: 0.875rem;
   cursor: pointer;
 }
@@ -342,7 +348,7 @@ html {
   height: auto;
   margin-inline: auto;
   object-fit: contain;
-  border-radius: 0.375rem;
+  border-radius: 0;
 }
 .image-dialog figcaption {
   margin-top: 1rem;

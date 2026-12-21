@@ -163,7 +163,7 @@ export function Layout({
                   autofocus
                   aria-label="Close image preview"
                 >
-                  Close <span aria-hidden="true">×</span>
+                  Close
                 </button>
               </form>
             </div>
